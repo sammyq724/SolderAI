@@ -409,6 +409,39 @@
     }
   })();
 
+  /* ───────────── Cost calculator ─────────────
+     The visitor's own numbers: orders a day × lines × minutes a line. */
+
+  (function calc() {
+    var el = $('[data-calc]');
+    if (!el) return;
+    var ins = {};
+    $$('[data-in]', el).forEach(function (i) { ins[i.getAttribute('data-in')] = i; i.addEventListener('input', update); });
+    function out(k, v) { var o = $('[data-out="' + k + '"]', el); if (o) o.textContent = v; }
+    function res(k, v) { var o = $('[data-res="' + k + '"]', el); if (o) o.textContent = v; }
+
+    function update() {
+      var orders = +ins.orders.value, lines = +ins.lines.value, mins = +ins.mins.value, cost = +ins.cost.value;
+      var hoursDay = orders * lines * mins / 60;
+      var week = hoursDay * 5;
+      var year = hoursDay * 250 * cost;
+
+      out('orders', orders);
+      out('lines', lines);
+      out('mins', mins < 1 ? Math.round(mins * 60) + ' sec' : mins + ' min');
+      out('cost', '$' + cost);
+      res('year', '$' + (Math.round(year / 1000) * 1000).toLocaleString('en-US'));
+      res('week', Math.round(week).toLocaleString('en-US'));
+      res('fte', (week / 40).toFixed(1));
+
+      Object.keys(ins).forEach(function (k) {
+        var i = ins[k];
+        i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%');
+      });
+    }
+    update();
+  })();
+
   /* ───────────── Contact form ───────────── */
 
   (function contact() {
