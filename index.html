@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solder | Customer emails in. Correct quotes out.</title>
   <meta name="description" content="Solder reads the orders and quote requests your customers send and builds the quote in your ERP with the right item IDs, so your team quotes first, answers every request and stops retyping. Built for plumbing supply distributors.">
-  <meta name="theme-color" content="#3b76f6">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Solder | Customer emails in. Correct quotes out.">
   <meta property="og:description" content="AI order entry built for plumbing supply distributors. Reads emails, PDFs and handwritten lists and matches every line to your item IDs.">
@@ -29,7 +30,7 @@
         </svg>
         <span>Solder</span>
       </a>
-      <nav class="nav__links" aria-label="Sections">
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
         <a href="#problem">The problem</a>
         <a href="#how">How it works</a>
         <a href="#payoff">The payoff</a>
@@ -37,6 +38,9 @@
         <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn--primary btn--sm" href="#contact">Get in touch</a>
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav__bars" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="nav__x" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -68,18 +72,18 @@
             </button>
           </div>
 
-          <div class="demo__tabs" role="tablist" aria-label="Pick a sample order">
-            <button role="tab" type="button" class="tab is-on" aria-selected="true" data-sample="email">
+          <div class="demo__tabs" role="group" aria-label="Pick a sample order">
+            <button type="button" class="tab is-on" aria-pressed="true" data-sample="email">
               <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Email
             </button>
-            <button role="tab" type="button" class="tab" aria-selected="false" data-sample="note">
+            <button type="button" class="tab" aria-pressed="false" data-sample="note">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8.5-8.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L8 15l-4 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              Handwritten list
+              Handwritten<span class="tab__x">&nbsp;list</span>
             </button>
-            <button role="tab" type="button" class="tab" aria-selected="false" data-sample="pdf">
+            <button type="button" class="tab" aria-pressed="false" data-sample="pdf">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.5h6l3.5 3.5v10a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 16V4a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 2.5V6H15M7 10h6M7 13h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              PDF purchase order
+              PDF<span class="tab__x">&nbsp;purchase order</span>
             </button>
           </div>
 
@@ -245,38 +249,12 @@
                 <p>What your veterans know about your catalog and your customers is built into Solder, so a new hire isn't stuck on every abbreviation.</p>
               </div>
             </li>
+            <li class="gain gain--cta" data-reveal>
+              <h3>See it on your own orders</h3>
+              <p>Send a few real orders and we'll show you what Solder does with them.</p>
+              <a class="btn btn--primary" href="#contact">Get in touch</a>
+            </li>
           </ul>
-
-          <div class="calc" data-calc>
-            <h3>What is hand-keying costing you?</h3>
-            <p class="calc__sub">Move the sliders to match your order desk.</p>
-            <label class="slider">
-              <span class="slider__top"><span>Orders and quotes a day</span><output data-out="orders">60</output></span>
-              <input type="range" min="5" max="300" step="5" value="60" data-in="orders">
-            </label>
-            <label class="slider">
-              <span class="slider__top"><span>Lines on a typical one</span><output data-out="lines">12</output></span>
-              <input type="range" min="2" max="60" step="1" value="12" data-in="lines">
-            </label>
-            <label class="slider">
-              <span class="slider__top"><span>Time to look up and key one line</span><output data-out="mins">1 min</output></span>
-              <input type="range" min="0.25" max="3" step="0.25" value="1" data-in="mins">
-            </label>
-            <label class="slider">
-              <span class="slider__top"><span>Hourly cost of the person keying</span><output data-out="cost">$35</output></span>
-              <input type="range" min="20" max="80" step="1" value="35" data-in="cost">
-            </label>
-            <div class="calc__res">
-              <p class="calc__big"><span data-res="year">$105,000</span> <small>a year</small></p>
-              <p class="calc__lbl">in payroll spent typing orders into your ERP</p>
-              <div class="calc__row">
-                <div><b data-res="week">60</b> hours a week</div>
-                <div><b data-res="fte">1.5</b> full-time people</div>
-              </div>
-            </div>
-            <p class="calc__fine">Your numbers and simple math: orders × lines × time, over 250 working days. It leaves out the orders lost to quotes that went out late or not at all.</p>
-            <a class="btn btn--primary btn--block" href="#contact">See Solder on your orders</a>
-          </div>
         </div>
       </div>
     </section>

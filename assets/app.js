@@ -167,7 +167,7 @@
       var rows = SAMPLES[current].rows;
       var target = null;
       rowEls.forEach(function (r, i) {
-        if (r && rows[i].k === k) {
+        if (r && !r.classList.contains('is-pending') && rows[i].k === k) {
           r.classList.add('is-hot');
           if (target === null || i === rowIndex) target = r;
         }
@@ -238,7 +238,7 @@
       var rows = SAMPLES[current].rows;
       var ok = 0, pick = 0, flag = 0;
       rowEls.forEach(function (r, i) {
-        if (!r) return;
+        if (!r || r.classList.contains('is-pending')) return;
         var kind = rows[i].kind || 'ok';
         if (kind === 'flag') flag++;
         else if (kind === 'pick' && picks[i] === undefined) pick++;
@@ -247,7 +247,7 @@
       var html = '<span><b>' + ok + '</b> matched</span>';
       if (pick) html += '<span class="t-pick"><b>' + pick + '</b> to pick</span>';
       if (flag) html += '<span class="t-flag"><b>' + flag + '</b> needs review</span>';
-      tallyEl.innerHTML = rowEls.length ? html : '';
+      tallyEl.innerHTML = (ok + pick + flag) ? html : '';
       return { ok: ok, pick: pick, flag: flag };
     }
 
@@ -263,13 +263,15 @@
       traceEl.classList.remove('is-on');
       srcEl.classList.remove('is-scanning');
       srcEl.innerHTML = SAMPLES[key].source() + '<div class="src__scan"></div>';
+      // Every row is laid out up front, hidden, so nothing moves while the lines appear.
       linesEl.innerHTML = '<div class="lines__empty">Order lines will show up here</div>';
+      SAMPLES[key].rows.forEach(function (row, i) { addRow(row, i).classList.add('is-pending'); });
       tallyEl.innerHTML = '';
       setStatus('');
       tabs.forEach(function (t) {
         var on = t.getAttribute('data-sample') === key;
         t.classList.toggle('is-on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       return runId;
     }
@@ -287,7 +289,8 @@
       wait(1050, id).then(function (live) {
         if (!live) return;
         srcEl.classList.remove('is-scanning');
-        linesEl.innerHTML = '';
+        var empty = $('.lines__empty', linesEl);
+        if (empty) empty.parentNode.removeChild(empty);
         setStatus('Matching lines…', 'is-busy');
         var i = 0;
         (function next() {
@@ -306,7 +309,8 @@
             span.classList.add('is-read');
             if (row.kind === 'flag') span.classList.add('is-flag');
           }
-          addRow(row, i);
+          rowEls[i].classList.remove('is-pending');
+          rowEls[i].classList.add('is-new');
           tally();
           if (!userHover) setHot(row.k, i);
           i++;
@@ -391,12 +395,36 @@
       t.addEventListener('click', function () { run(t.getAttribute('data-sample')); });
     });
 
+    /* Side by side, the demo keeps one height for all three samples, so switching
+       samples never moves the page. Measured on a hidden copy, so a run is never disturbed. */
+    function fitStage() {
+      stage.style.minHeight = '';
+      if (getComputedStyle(traceEl).display === 'none') return; // stacked layout: let it flow
+      var copy = stage.cloneNode(true);
+      copy.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;min-height:0';
+      el.appendChild(copy);
+      var cs = $('[data-source]', copy), cl = $('[data-lines]', copy), max = 0;
+      Object.keys(SAMPLES).forEach(function (k) {
+        cs.innerHTML = SAMPLES[k].source();
+        cl.innerHTML = SAMPLES[k].rows.map(function (row, i) { return '<div class="ln">' + rowHtml(row, i) + '</div>'; }).join('');
+        max = Math.max(max, copy.offsetHeight);
+      });
+      el.removeChild(copy);
+      if (max) stage.style.minHeight = max + 'px';
+    }
+
+    var resizeTimer;
     window.addEventListener('resize', function () {
       if (hot) setHot(hot.k, hot.rowIndex);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fitStage, 150);
     });
 
     /* Show the source right away; start the first run when the demo scrolls into view. */
     reset('email');
+    fitStage();
+    // Fetch the handwriting font now, so the handwritten sample doesn't flash a fallback.
+    if (document.fonts && document.fonts.load) document.fonts.load('500 25px Caveat');
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -407,39 +435,6 @@
     } else {
       run('email');
     }
-  })();
-
-  /* ───────────── Cost calculator ─────────────
-     The visitor's own numbers: orders a day × lines × minutes a line. */
-
-  (function calc() {
-    var el = $('[data-calc]');
-    if (!el) return;
-    var ins = {};
-    $$('[data-in]', el).forEach(function (i) { ins[i.getAttribute('data-in')] = i; i.addEventListener('input', update); });
-    function out(k, v) { var o = $('[data-out="' + k + '"]', el); if (o) o.textContent = v; }
-    function res(k, v) { var o = $('[data-res="' + k + '"]', el); if (o) o.textContent = v; }
-
-    function update() {
-      var orders = +ins.orders.value, lines = +ins.lines.value, mins = +ins.mins.value, cost = +ins.cost.value;
-      var hoursDay = orders * lines * mins / 60;
-      var week = hoursDay * 5;
-      var year = hoursDay * 250 * cost;
-
-      out('orders', orders);
-      out('lines', lines);
-      out('mins', mins < 1 ? Math.round(mins * 60) + ' sec' : mins + ' min');
-      out('cost', '$' + cost);
-      res('year', '$' + (Math.round(year / 1000) * 1000).toLocaleString('en-US'));
-      res('week', Math.round(week).toLocaleString('en-US'));
-      res('fte', (week / 40).toFixed(1));
-
-      Object.keys(ins).forEach(function (k) {
-        var i = ins[k];
-        i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%');
-      });
-    }
-    update();
   })();
 
   /* ───────────── Contact form ───────────── */
@@ -456,7 +451,7 @@
 
     form.addEventListener('input', function (e) {
       var f = e.target.closest ? e.target.closest('.field') : null;
-      if (f) f.classList.remove('is-bad');
+      if (f) { f.classList.remove('is-bad'); e.target.removeAttribute('aria-invalid'); }
     });
 
     form.addEventListener('submit', function (e) {
@@ -468,6 +463,7 @@
         var v = inp.value.trim();
         var ok = v.length > 0 && (inp.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
         inp.closest('.field').classList.toggle('is-bad', !ok);
+        inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
         if (!ok) bad.push(inp);
       });
       if (bad.length) {
@@ -533,11 +529,43 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* Phone menu */
+  var toggle = $('.nav__toggle');
+  var navLinks = $$('.nav__links a');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  navLinks.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setMenu(false); });
+
+  /* Mark the section being read in the nav */
+  if ('IntersectionObserver' in window) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        var a = byId[en.target.id];
+        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('main > section').forEach(function (sec) { spy.observe(sec); });
+  }
+
   var reveal = $$('[data-reveal]');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var n = en.target;
+        n.classList.add('is-in');
+        rio.unobserve(n);
+        setTimeout(function () { n.removeAttribute('data-reveal'); n.classList.remove('is-in'); n.style.transitionDelay = ''; }, 900);
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     reveal.forEach(function (n, i) {
