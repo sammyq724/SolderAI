@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solder | Customer emails in. Correct quotes out.</title>
+  <meta name="description" content="Solder reads the orders and quote requests your customers send (emails, PDFs, photos of handwritten lists) and turns them into quotes in your ERP with the right item IDs. Built for plumbing supply distributors.">
+  <meta name="theme-color" content="#3b76f6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solder | Customer emails in. Correct quotes out.">
+  <meta property="og:description" content="AI order entry built for plumbing supply distributors. Reads emails, PDFs and handwritten lists and matches every line to your item IDs.">
+  <meta property="og:image" content="https://sammyq724.github.io/SolderAI/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="brand" href="#top" aria-label="Solder home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#3b76f6"/>
+          <rect x="5" y="12.5" width="9" height="7" rx="2" fill="#fff"/>
+          <rect x="18" y="12.5" width="9" height="7" rx="2" fill="#fff"/>
+          <circle cx="16" cy="16" r="4.2" fill="#bfd7fe"/>
+        </svg>
+        <span>Solder</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#why">Why Solder</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero">
+      <div class="wrap hero__in">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Built for plumbing supply distributors</p>
+        <h1>Customer emails in.<br><span class="blue">Correct quotes out.</span></h1>
+        <p class="lede">Solder reads the orders and quote requests your customers send (emails, PDFs, photos of handwritten lists) and turns them into quotes in your ERP, with the right item IDs on every line.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#contact">Get in touch</a>
+          <a class="btn btn--ghost" href="#demo">Try the demo
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ───────────── Interactive demo ───────────── -->
+      <div class="wrap" id="demo">
+        <div class="demo" data-demo>
+          <div class="demo__bar">
+            <span class="demo__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo__title">Solder · Order desk</span>
+            <button class="demo__replay" type="button" data-replay>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4M6 3v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Replay
+            </button>
+          </div>
+
+          <div class="demo__tabs" role="tablist" aria-label="Pick a sample order">
+            <button role="tab" type="button" class="tab is-on" aria-selected="true" data-sample="email">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Email
+            </button>
+            <button role="tab" type="button" class="tab" aria-selected="false" data-sample="note">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8.5-8.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L8 15l-4 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              Handwritten list
+            </button>
+            <button role="tab" type="button" class="tab" aria-selected="false" data-sample="pdf">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.5h6l3.5 3.5v10a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 16V4a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 2.5V6H15M7 10h6M7 13h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              PDF purchase order
+            </button>
+          </div>
+
+          <div class="demo__stage" data-stage>
+            <div class="pane pane--src">
+              <div class="pane__head">What the customer sent</div>
+              <div class="src" data-source></div>
+            </div>
+
+            <div class="pane pane--out">
+              <div class="pane__head">
+                <span>Order lines</span>
+                <span class="status" data-status aria-live="polite"></span>
+              </div>
+              <div class="lines" data-lines></div>
+              <div class="demo__foot">
+                <div class="tally" data-tally></div>
+                <button class="btn btn--primary btn--sm" type="button" data-create disabled>Create quote</button>
+              </div>
+              <div class="done" data-done hidden>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#eff5ff"/><path d="M15 24.5l6.2 6.2L33.5 18" fill="none" stroke="#3b76f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <p class="done__h">Quote created in your ERP</p>
+                <p class="done__p" data-done-text></p>
+                <button class="btn btn--ghost btn--sm" type="button" data-again>Run it again</button>
+              </div>
+            </div>
+
+            <svg class="trace" data-trace aria-hidden="true">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M1 1.5L8.5 5 1 8.5" fill="none" stroke="#3b76f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <path data-trace-path fill="none" stroke="#3b76f6" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+        </div>
+        <p class="demo__hint">This is a sample with made-up item IDs. Hover or tap a line to see where it came from. Solder is set up with your catalog and your item IDs.</p>
+        <noscript><p class="demo__hint">Turn on JavaScript to run the demo.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ───────────── Stats ───────────── -->
+    <section class="stats" aria-label="Solder at a glance">
+      <div class="wrap stats__in">
+        <div class="stat">
+          <p class="stat__n">90–100%</p>
+          <p class="stat__l">of lines matched to the right item in tests on real customer orders</p>
+        </div>
+        <div class="stat">
+          <p class="stat__n">Any format</p>
+          <p class="stat__l">typed emails, PDFs, scans, and phone photos of handwritten lists</p>
+        </div>
+        <div class="stat">
+          <p class="stat__n">Zero retyping</p>
+          <p class="stat__l">approved lines go into your ERP as a quote or an order</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── How it works ───────────── -->
+    <section class="sec" id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>From inbox to quote in four steps</h2>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__n">1</span>
+            <h3>An order lands</h3>
+            <p>A customer emails a list, a PO or a photo, the same way they do today. Nothing changes for them.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">2</span>
+            <h3>Solder reads it</h3>
+            <p>Abbreviations, typos, ditto marks, handwriting, "same as above". It reads what a counter veteran would read.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">3</span>
+            <h3>Every line gets an item ID</h3>
+            <p>Matched against your own catalog and your own order history, the way your best salesman would do it.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">4</span>
+            <h3>Your salesman approves</h3>
+            <p>They check the lines, fix anything, and send it to your ERP. Nothing goes in without a person saying yes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────── Why Solder ───────────── -->
+    <section class="sec sec--soft" id="why">
+      <div class="wrap">
+        <p class="kicker">Why Solder</p>
+        <h2>Built for plumbing. Not for everything.</h2>
+        <p class="sec__lede">Other tools try to cover every industry. Solder does one job: reading plumbing orders the way a plumbing person reads them.</p>
+        <div class="cards">
+          <article class="card" data-reveal>
+            <div class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h7v6H3zM14 9h7v6h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></div>
+            <h3>It speaks plumbing</h3>
+            <p>No-hub or service weight. Lead-free by default on potable brass. ProPress, sweat or threaded. Nominal sizes, pipe lengths, flange bolt counts.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 6 6h6M6 4L3 7m3-3l3 3M18 16l-3-3m3 3l-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>It doesn't guess</h3>
+            <p>When a line could mean two items, it shows both and lets your salesman pick. When it can't tell, it says so instead of making something up.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M4 12h4M4 17h6M20 12h-7m7 0l-3-3m3 3l-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>It shows its work</h3>
+            <p>Every line points back to the exact words it was read from. Checking a 40-line order takes a glance, not a re-read.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6m0 12h16M8 14l3.5-4 3 2.5L19 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>It learns your business</h3>
+            <p>Every fix your team makes is a lesson. Solder picks up your catalog, your item IDs and what each customer usually means.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5zM9 13l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>It knows a PO from a new request</h3>
+            <p>When a customer sends a PO for something you already quoted, Solder spots the match so nobody enters it twice.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <h3>Your people stay in charge</h3>
+            <p>Solder does the typing and the lookups. Your salesmen keep the judgment, the pricing calls and the customer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Integrations ───────────── -->
+    <section class="sec" id="integrations">
+      <div class="wrap integ">
+        <div>
+          <p class="kicker">Integrations</p>
+          <h2>Works with the ERP you already run</h2>
+          <p class="sec__lede">Solder reads items, customers, stock and prices from your system, and writes quotes and orders back into it. Your team keeps the screens they know.</p>
+          <a class="link" href="#contact">Don't see yours? Tell us what you run
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <ul class="erps" aria-label="Supported ERP systems">
+          <li>Epicor Prophet 21</li>
+          <li>Epicor Eclipse</li>
+          <li>Infor CSD</li>
+          <li>Infor SX.e</li>
+          <li>Infor FACTS</li>
+          <li>NetSuite</li>
+          <li>Acumatica</li>
+          <li>DDI Inform</li>
+          <li>SAP</li>
+          <li>Microsoft Dynamics 365</li>
+          <li>Sage 100</li>
+          <li>AS400</li>
+          <li class="erps__custom">Custom ERP</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── FAQ ───────────── -->
+    <section class="sec sec--soft" id="faq">
+      <div class="wrap wrap--narrow">
+        <p class="kicker">FAQ</p>
+        <h2>Questions distributors ask</h2>
+        <div class="faq">
+          <details>
+            <summary>Does this replace my inside sales team?</summary>
+            <p>No. It takes the typing and the item lookups off their desk. They review what Solder built, make the judgment calls and talk to the customer. The same team gets through more quotes.</p>
+          </details>
+          <details>
+            <summary>What happens when it gets a line wrong?</summary>
+            <p>Your salesman fixes it on the review screen before anything reaches your ERP, the same way they would fix their own typo. Solder learns from the fix, so the same mistake is less likely next time.</p>
+          </details>
+          <details>
+            <summary>What do you need from us to get started?</summary>
+            <p>An export of your item catalog, a sample of past orders, and a way to see the order emails your team receives. We set Solder up on your products and your item IDs. Your team doesn't build templates or rules.</p>
+          </details>
+          <details>
+            <summary>Do our customers have to change anything?</summary>
+            <p>No. They keep emailing lists, POs and photos to the same addresses. Solder works on what already arrives.</p>
+          </details>
+          <details>
+            <summary>What happens to our data?</summary>
+            <p>Your catalog, pricing and customer information are used only to run Solder for your company. They are never shared with another distributor.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="sec contact" id="contact">
+      <div class="wrap contact__in">
+        <div class="contact__copy">
+          <p class="kicker">Get in touch</p>
+          <h2>See it on your own orders</h2>
+          <p class="sec__lede">Send a note and we'll reply by email. No sales script. Tell us what your order desk looks like and we'll show you what Solder would do with it.</p>
+          <ul class="ticks">
+            <li>A reply from a real person</li>
+            <li>A walkthrough using real plumbing orders</li>
+            <li>No commitment</li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" action="https://formsubmit.co/sammyq724@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New Solder inquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form__row">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Company</span>
+              <input type="text" name="company" autocomplete="organization" required>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Work email</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span>Phone <em>(optional)</em></span>
+              <input type="tel" name="phone" autocomplete="tel">
+            </label>
+          </div>
+          <label class="field">
+            <span>ERP you run <em>(optional)</em></span>
+            <input type="text" name="erp" placeholder="Prophet 21, Eclipse, something else…">
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="How do orders reach you today? Roughly how many a day?" required></textarea>
+          </label>
+
+          <p class="form__err" data-form-err role="alert" hidden></p>
+          <button class="btn btn--primary btn--block" type="submit" data-submit>Send message</button>
+          <p class="form__fine">We'll only use this to reply to you.</p>
+        </form>
+
+        <div class="thanks" data-thanks hidden tabindex="-1">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#eff5ff"/><path d="M15 24.5l6.2 6.2L33.5 18" fill="none" stroke="#3b76f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Message sent</h3>
+          <p>Thanks. We'll get back to you by email shortly.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="brand brand--sm" href="#top" aria-label="Solder home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#3b76f6"/>
+          <rect x="5" y="12.5" width="9" height="7" rx="2" fill="#fff"/>
+          <rect x="18" y="12.5" width="9" height="7" rx="2" fill="#fff"/>
+          <circle cx="16" cy="16" r="4.2" fill="#bfd7fe"/>
+        </svg>
+        <span>Solder</span>
+      </a>
+      <p>AI order entry for plumbing supply distributors.</p>
+      <p class="foot__c">© <span data-year>2026</span> Solder</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
